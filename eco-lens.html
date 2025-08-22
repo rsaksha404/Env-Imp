@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoTrack - EcoLens</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{
+  --primary:#3F6339;
+  --secondary:#F6F6E9;
+  --tertiary-1:#CBDDD1;
+  --tertiary-2:#CDCDCD;
+  --tertiary-3:#FDFDFD;
+}
+body{font-family:'Inter',sans-serif;}
+.card{
+  background: var(--tertiary-3);
+  border-radius: 16px;
+  box-shadow:0 6px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover{
+  transform: translateY(-5px);
+  box-shadow:0 8px 16px rgba(0,0,0,0.15);
+}
+.metric{
+  font-weight:bold;
+  font-size:1.1rem;
+}
+.alert-card{
+  border-left:4px solid;
+  padding-left:10px;
+}
+</style>
+</head>
+<body class="bg-[var(--secondary)]">
+
+<!-- NAVBAR -->
+<nav class="bg-[var(--tertiary-3)] p-6 flex justify-between items-center shadow-md">
+  <div class="text-2xl font-bold text-[var(--primary)]">EcoTrack</div>
+  <ul class="flex space-x-6">
+    <li><a href="index.html" class="hover:text-green-700 transition">Home</a></li>
+    <li><a href="dashboard.html" class="hover:text-green-700 transition">Dashboard</a></li>
+    <li><a href="report.html" class="hover:text-green-700 transition">Report Issue</a></li>
+    <li><a href="leaderboard.html" class="hover:text-green-700 transition">Leaderboard</a></li>
+    <li><a href="eco-lens.html" class="hover:text-green-700 transition">EcoLens</a></li>
+  </ul>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="text-center py-16 px-6 lg:px-32 bg-[var(--secondary)]">
+  <h1 class="text-5xl lg:text-6xl font-extrabold text-[var(--primary)] mb-6">EcoLens: Environmental Health Reports</h1>
+  <p class="text-lg lg:text-xl mb-8 text-gray-700">View comprehensive environmental metrics for the top 5 cities in Tamil Nadu. Track real-time air, water, noise, waste, greenery, and heat levels. Stay informed and help your city thrive sustainably.</p>
+</section>
+
+<!-- CITY CARDS -->
+<section class="px-6 lg:px-20 py-16">
+  <h2 class="text-3xl font-bold text-[var(--primary)] text-center mb-12">City Environmental Scores</h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+    <!-- Example city card -->
+    <div class="card p-6 text-center">
+      <h3 class="text-xl font-semibold text-[var(--primary)] mb-2">Chennai</h3>
+      <p class="metric text-green-700 mb-2">EHS Score: 78/100</p>
+      <p>AQI: 95</p>
+      <p>Water Quality: pH 7.2</p>
+      <p>Noise Level: 68 dB</p>
+      <p>Waste Management: 90%</p>
+      <p>Green Cover: 22%</p>
+      <p>Heat Index: 38°C</p>
+    </div>
+
+    <div class="card p-6 text-center">
+      <h3 class="text-xl font-semibold text-[var(--primary)] mb-2">Coimbatore</h3>
+      <p class="metric text-yellow-600 mb-2">EHS Score: 73/100</p>
+      <p>AQI: 88</p>
+      <p>Water Quality: pH 6.8</p>
+      <p>Noise Level: 64 dB</p>
+      <p>Waste Management: 85%</p>
+      <p>Green Cover: 24%</p>
+      <p>Heat Index: 36°C</p>
+    </div>
+
+    <div class="card p-6 text-center">
+      <h3 class="text-xl font-semibold text-[var(--primary)] mb-2">Madurai</h3>
+      <p class="metric text-red-600 mb-2">EHS Score: 68/100</p>
+      <p>AQI: 102</p>
+      <p>Water Quality: pH 7.0</p>
+      <p>Noise Level: 72 dB</p>
+      <p>Waste Management: 80%</p>
+      <p>Green Cover: 18%</p>
+      <p>Heat Index: 40°C</p>
+    </div>
+
+    <div class="card p-6 text-center">
+      <h3 class="text-xl font-semibold text-[var(--primary)] mb-2">Tiruchirappalli</h3>
+      <p class="metric text-yellow-600 mb-2">EHS Score: 70/100</p>
+      <p>AQI: 90</p>
+      <p>Water Quality: pH 7.1</p>
+      <p>Noise Level: 65 dB</p>
+      <p>Waste Management: 83%</p>
+      <p>Green Cover: 21%</p>
+      <p>Heat Index: 37°C</p>
+    </div>
+
+    <div class="card p-6 text-center">
+      <h3 class="text-xl font-semibold text-[var(--primary)] mb-2">Salem</h3>
+      <p class="metric text-green-700 mb-2">EHS Score: 75/100</p>
+      <p>AQI: 85</p>
+      <p>Water Quality: pH 7.0</p>
+      <p>Noise Level: 62 dB</p>
+      <p>Waste Management: 88%</p>
+      <p>Green Cover: 23%</p>
+      <p>Heat Index: 36°C</p>
+    </div>
+  </div>
+</section>
+
+<!-- DETAILED METRICS TABLE -->
+<section class="px-6 lg:px-20 py-16 bg-[var(--tertiary-1)]">
+  <h2 class="text-3xl font-bold text-[var(--primary)] text-center mb-12">Detailed Metrics</h2>
+  <div class="overflow-x-auto">
+    <table class="min-w-full bg-[var(--tertiary-3)] rounded-lg overflow-hidden">
+      <thead class="bg-[var(--primary)] text-[var(--tertiary-3)]">
+        <tr>
+          <th class="py-3 px-4 text-left">City</th>
+          <th class="py-3 px-4">AQI</th>
+          <th class="py-3 px-4">Water Quality (pH)</th>
+          <th class="py-3 px-4">Noise (dB)</th>
+          <th class="py-3 px-4">Waste (%)</th>
+          <th class="py-3 px-4">Green Cover (%)</th>
+          <th class="py-3 px-4">Heat Index (°C)</th>
+          <th class="py-3 px-4">Last Updated</th>
+        </tr>
+      </thead>
+      <tbody class="text-gray-700">
+        <tr class="border-b">
+          <td class="py-2 px-4">Chennai</td>
+          <td>95</td>
+          <td>7.2</td>
+          <td>68</td>
+          <td>90</td>
+          <td>22</td>
+          <td>38</td>
+          <td>Just now</td>
+        </tr>
+        <tr class="border-b">
+          <td class="py-2 px-4">Coimbatore</td>
+          <td>88</td>
+          <td>6.8</td>
+          <td>64</td>
+          <td>85</td>
+          <td>24</td>
+          <td>36</td>
+          <td>Just now</td>
+        </tr>
+        <tr class="border-b">
+          <td class="py-2 px-4">Madurai</td>
+          <td>102</td>
+          <td>7.0</td>
+          <td>72</td>
+          <td>80</td>
+          <td>18</td>
+          <td>40</td>
+          <td>Just now</td>
+        </tr>
+        <tr class="border-b">
+          <td class="py-2 px-4">Tiruchirappalli</td>
+          <td>90</td>
+          <td>7.1</td>
+          <td>65</td>
+          <td>83</td>
+          <td>21</td>
+          <td>37</td>
+          <td>Just now</td>
+        </tr>
+        <tr>
+          <td class="py-2 px-4">Salem</td>
+          <td>85</td>
+          <td>7.0</td>
+          <td>62</td>
+          <td>88</td>
+          <td>23</td>
+          <td>36</td>
+          <td>Just now</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ENVIRONMENTAL ALERTS -->
+<section class="px-6 lg:px-20 py-16">
+  <h2 class="text-3xl font-bold text-[var(--primary)] text-center mb-12">Environmental Alerts</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="card alert-card border-red-600 p-6">
+      <h3 class="text-xl font-semibold mb-2 text-red-600">High AQI Alert - Chennai</h3>
+      <p class="text-gray-700">Air quality reached unhealthy levels today in central Chennai. Limit outdoor activities.</p>
+    </div>
+    <div class="card alert-card border-blue-600 p-6">
+      <h3 class="text-xl font-semibold mb-2 text-blue-600">Water Contamination - Coimbatore</h3>
+      <p class="text-gray-700">Certain neighborhoods report low water quality. Take precautions while using tap water.</p>
+    </div>
+    <div class="card alert-card border-yellow-600 p-6">
+      <h3 class="text-xl font-semibold mb-2 text-yellow-600">Noise Spike - Madurai</h3>
+      <p class="text-gray-700">High noise levels detected in commercial areas. Ear protection recommended.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="px-6 lg:px-20 py-16 text-center bg-[var(--tertiary-1)]">
+  <h2 class="text-4xl font-bold text-[var(--primary)] mb-6">Participate & Improve Your City</h2>
+  <p class="text-gray-700 mb-6">Report local issues, join community events, and track your city’s environmental progress.</p>
+  <a href="report.html" class="bg-[var(--primary)] text-[var(--tertiary-3)] px-8 py-4 rounded-lg font-semibold text-lg hover:bg-green-700 transition">Report an Issue Now</a>
+</section>
+
+<footer class="bg-[var(--primary)] text-[var(--tertiary-3)] py-6 mt-auto text-center">
+  <p>&copy; 2025 EcoTrack | EcoLens Environmental Reports for Tamil Nadu Cities</p>
+</footer>
+
+</body>
+</html>

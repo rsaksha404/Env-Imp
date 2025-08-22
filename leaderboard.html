@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoTrack - Community Leaderboard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{
+  --primary:#3F6339;
+  --secondary:#F6F6E9;
+  --tertiary-1:#CBDDD1;
+  --tertiary-2:#CDCDCD;
+  --tertiary-3:#FDFDFD;
+}
+body{font-family:'Inter',sans-serif;}
+.hero-btn{
+  background: var(--primary);
+  color: var(--tertiary-3);
+  transition: all 0.3s ease;
+}
+.hero-btn:hover{
+  background: #356032;
+  transform: scale(1.05);
+}
+.card{
+  background: var(--tertiary-3);
+  border-radius: 16px;
+  box-shadow:0 6px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover{
+  transform: translateY(-5px);
+  box-shadow:0 8px 16px rgba(0,0,0,0.15);
+}
+.rank-badge{
+  font-weight:bold;
+  font-size:1.25rem;
+  color: white;
+  border-radius:50%;
+  width:40px;
+  height:40px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.rank-1{background:#FBBF24;} /* Gold */
+.rank-2{background:#9CA3AF;} /* Silver */
+.rank-3{background:#D1D5DB;} /* Bronze */
+.rank-others{background:#3F6339;} /* Primary */
+</style>
+</head>
+<body class="bg-[var(--secondary)]">
+
+<!-- NAVBAR -->
+<nav class="bg-[var(--tertiary-3)] p-6 flex justify-between items-center shadow-md">
+  <div class="text-2xl font-bold text-[var(--primary)]">EcoTrack</div>
+  <ul class="flex space-x-6">
+    <li><a href="index.html" class="hover:text-green-700 transition">Home</a></li>
+    <li><a href="dashboard.html" class="hover:text-green-700 transition">Dashboard</a></li>
+    <li><a href="report.html" class="hover:text-green-700 transition">Report Issue</a></li>
+    <li><a href="leaderboard.html" class="hover:text-green-700 transition">Leaderboard</a></li>
+    <li><a href="eco-lens.html" class="hover:text-green-700 transition">EcoLens</a></li>
+  </ul>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="bg-[var(--secondary)] text-center py-16 px-6 lg:px-32">
+  <h1 class="text-4xl lg:text-5xl font-extrabold text-[var(--primary)] mb-6">Community Leaderboard</h1>
+  <p class="text-lg lg:text-xl mb-6 text-gray-700">See the top eco-warriors in your city making a real difference. Every verified report earns eco-points and helps improve your neighborhood’s environmental health.</p>
+  <p class="text-gray-600 mb-8">Participants are identified with unique aliases to maintain privacy while encouraging friendly competition and community engagement.</p>
+</section>
+
+<!-- LEADERBOARD TABLE -->
+<section class="px-6 lg:px-20 py-16">
+  <h2 class="text-3xl font-bold text-[var(--primary)] text-center mb-12">Top Contributors</h2>
+  
+  <div class="overflow-x-auto">
+    <table class="min-w-full bg-[var(--tertiary-3)] rounded-xl shadow-md divide-y divide-gray-200">
+      <thead class="bg-[var(--primary)] text-white text-left">
+        <tr>
+          <th class="px-6 py-3 rounded-l-xl">Rank</th>
+          <th class="px-6 py-3">Alias</th>
+          <th class="px-6 py-3">Eco-Points</th>
+          <th class="px-6 py-3 rounded-r-xl">Recent Contribution</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200">
+        <tr class="hover:bg-gray-100 transition">
+          <td class="px-6 py-4"><div class="rank-badge rank-1">1</div></td>
+          <td class="px-6 py-4 font-semibold">GreenTiger</td>
+          <td class="px-6 py-4">450</td>
+          <td class="px-6 py-4 text-gray-700">Reported high AQI issue in Anna Nagar, Chennai</td>
+        </tr>
+        <tr class="hover:bg-gray-100 transition">
+          <td class="px-6 py-4"><div class="rank-badge rank-2">2</div></td>
+          <td class="px-6 py-4 font-semibold">EcoFalcon</td>
+          <td class="px-6 py-4">410</td>
+          <td class="px-6 py-4 text-gray-700">Submitted waste overflow report in MG Road, Madurai</td>
+        </tr>
+        <tr class="hover:bg-gray-100 transition">
+          <td class="px-6 py-4"><div class="rank-badge rank-3">3</div></td>
+          <td class="px-6 py-4 font-semibold">LeafRunner</td>
+          <td class="px-6 py-4">385</td>
+          <td class="px-6 py-4 text-gray-700">Reported sewage leak in Peelamedu, Coimbatore</td>
+        </tr>
+        <tr class="hover:bg-gray-100 transition">
+          <td class="px-6 py-4"><div class="rank-badge rank-others">4</div></td>
+          <td class="px-6 py-4 font-semibold">EcoNomad</td>
+          <td class="px-6 py-4">350</td>
+          <td class="px-6 py-4 text-gray-700">Reported noise spike in Madurai commercial area</td>
+        </tr>
+        <tr class="hover:bg-gray-100 transition">
+          <td class="px-6 py-4"><div class="rank-badge rank-others">5</div></td>
+          <td class="px-6 py-4 font-semibold">ForestWave</td>
+          <td class="px-6 py-4">320</td>
+          <td class="px-6 py-4 text-gray-700">Reported tree cutting issue near Coimbatore Park</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <p class="text-gray-700 mt-8 max-w-2xl mx-auto text-center">Leaderboard updates in real-time as community members submit verified reports. Compete, contribute, and see your impact grow!</p>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="px-6 lg:px-20 py-16 text-center bg-[var(--tertiary-1)]">
+  <h2 class="text-4xl font-bold text-[var(--primary)] mb-6">Start Earning Eco-Points</h2>
+  <p class="text-gray-700 mb-6">Submit environmental reports, participate in community events, and rise up the leaderboard anonymously. Your efforts make a measurable difference.</p>
+  <a href="report.html" class="hero-btn px-8 py-4 rounded-lg font-semibold text-lg">Submit a Report</a>
+</section>
+
+<footer class="bg-[var(--primary)] text-[var(--tertiary-3)] py-6 mt-auto text-center">
+  <p>&copy; 2025 EcoTrack | Empowering Communities for a Cleaner Environment</p>
+</footer>
+
+</body>
+</html>

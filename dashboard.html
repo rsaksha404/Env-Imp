@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoTrack - Dashboard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{
+  --primary:#3F6339;
+  --secondary:#F6F6E9;
+  --tertiary-1:#CBDDD1;
+  --tertiary-2:#CDCDCD;
+  --tertiary-3:#FDFDFD;
+}
+body{font-family:'Inter',sans-serif;}
+.card{
+  background: var(--tertiary-3);
+  border-radius: 16px;
+  box-shadow:0 6px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover{
+  transform: translateY(-5px);
+  box-shadow:0 8px 16px rgba(0,0,0,0.15);
+}
+</style>
+</head>
+<body class="bg-[var(--secondary)]">
+
+<!-- NAVBAR -->
+<nav class="bg-[var(--tertiary-3)] p-6 flex justify-between items-center shadow-md">
+  <div class="text-2xl font-bold text-[var(--primary)]">EcoTrack</div>
+  <ul class="flex space-x-6">
+    <li><a href="index.html" class="hover:text-green-700 transition">Home</a></li>
+    <li><a href="dashboard.html" class="hover:text-green-700 transition font-semibold">Dashboard</a></li>
+    <li><a href="report.html" class="hover:text-green-700 transition">Report Issue</a></li>
+    <li><a href="leaderboard.html" class="hover:text-green-700 transition">Leaderboard</a></li>
+    <li><a href="eco-lens.html" class="hover:text-green-700 transition">Eco Lens</a></li>
+  </ul>
+</nav>
+
+<!-- DASHBOARD HEADER -->
+<section class="px-6 py-10 text-center">
+  <h1 class="text-4xl font-bold text-[var(--primary)] mb-4">City Environmental Dashboard</h1>
+  <p class="text-gray-700 mb-6">Select your city to see accurate, real-time environmental metrics and insights. Track air, water, noise, waste, greenery, and heat indices to make informed decisions.</p>
+  
+  <!-- CITY SELECTION -->
+  <select id="citySelect" class="p-3 rounded border border-gray-300 text-gray-700 font-medium">
+    <option value="Chennai">Chennai</option>
+    <option value="Coimbatore">Coimbatore</option>
+    <option value="Madurai">Madurai</option>
+    <option value="Tiruchirappalli">Tiruchirappalli</option>
+    <option value="Salem">Salem</option>
+  </select>
+</section>
+
+<!-- METRICS CARDS -->
+<section class="px-6 lg:px-20 py-10 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-6">
+  <div class="card p-6 text-center">
+    <h3 class="text-xl font-semibold text-[var(--primary)] mb-2">Air Quality</h3>
+    <p id="airQuality" class="text-gray-600">Loading...</p>
+    <p class="text-gray-500 text-sm mt-2">PM2.5, PM10, NO₂, CO levels updated hourly.</p>
+  </div>
+  <div class="card p-6 text-center">
+    <h3 class="text-xl font-semibold text-[var(--primary)] mb-2">Water Quality</h3>
+    <p id="waterQuality" class="text-gray-600">Loading...</p>
+    <p class="text-gray-500 text-sm mt-2">pH, Dissolved Oxygen, and contamination status in your city.</p>
+  </div>
+  <div class="card p-6 text-center">
+    <h3 class="text-xl font-semibold text-[var(--primary)] mb-2">Noise Levels</h3>
+    <p id="noiseLevels" class="text-gray-600">Loading...</p>
+    <p class="text-gray-500 text-sm mt-2">Decibel levels in residential and commercial zones.</p>
+  </div>
+  <div class="card p-6 text-center">
+    <h3 class="text-xl font-semibold text-[var(--primary)] mb-2">Waste Management</h3>
+    <p id="wasteMgmt" class="text-gray-600">Loading...</p>
+    <p class="text-gray-500 text-sm mt-2">Garbage collection efficiency and pending waste issues.</p>
+  </div>
+  <div class="card p-6 text-center">
+    <h3 class="text-xl font-semibold text-[var(--primary)] mb-2">Green Cover</h3>
+    <p id="greenCover" class="text-gray-600">Loading...</p>
+    <p class="text-gray-500 text-sm mt-2">Tree density, parks, and public green spaces coverage.</p>
+  </div>
+  <div class="card p-6 text-center">
+    <h3 class="text-xl font-semibold text-[var(--primary)] mb-2">Heat Index</h3>
+    <p id="heatIndex" class="text-gray-600">Loading...</p>
+    <p class="text-gray-500 text-sm mt-2">Current temperature and heat stress warnings.</p>
+  </div>
+</section>
+
+<!-- ENVIRONMENTAL TIPS SECTION -->
+<section class="px-6 lg:px-20 py-16 bg-[var(--tertiary-1)]">
+  <h2 class="text-3xl font-bold text-[var(--primary)] text-center mb-12">Environmental Tips & Actions</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="card p-6 text-center">
+      <h3 class="text-xl font-semibold text-[var(--primary)] mb-2">Reduce Air Pollution</h3>
+      <p class="text-gray-600">Use public transport, avoid burning waste, and plant trees in your community.</p>
+    </div>
+    <div class="card p-6 text-center">
+      <h3 class="text-xl font-semibold text-[var(--primary)] mb-2">Conserve Water</h3>
+      <p class="text-gray-600">Fix leaks, avoid wastage, and recycle greywater where possible.</p>
+    </div>
+    <div class="card p-6 text-center">
+      <h3 class="text-xl font-semibold text-[var(--primary)] mb-2">Noise Reduction</h3>
+      <p class="text-gray-600">Limit loud machinery, avoid peak hour traffic, and promote quiet zones.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY HIGHLIGHTS -->
+<section class="px-6 lg:px-20 py-16">
+  <h2 class="text-3xl font-bold text-[var(--primary)] text-center mb-12">Community Contributions</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="card p-6 text-center">
+      <h3 class="text-xl font-semibold text-[var(--primary)] mb-2">Top Volunteers</h3>
+      <p class="text-gray-600">Recognizing individuals actively reporting and participating in clean-ups.</p>
+    </div>
+    <div class="card p-6 text-center">
+      <h3 class="text-xl font-semibold text-[var(--primary)] mb-2">City Projects</h3>
+      <p class="text-gray-600">Ongoing environmental initiatives like tree planting drives and awareness programs.</p>
+    </div>
+    <div class="card p-6 text-center">
+      <h3 class="text-xl font-semibold text-[var(--primary)] mb-2">Upcoming Events</h3>
+      <p class="text-gray-600">Join workshops, eco-challenges, and local green campaigns.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REAL-TIME SCRIPT -->
+<script>
+// Placeholder dynamic data, replace with real API fetches
+const cityData = {
+  Chennai: { air: 'AQI 160', water: 'Good', noise: '65 dB', waste: 'Collected timely', green: '35% parks', heat: '36°C' },
+  Coimbatore: { air: 'AQI 120', water: 'Moderate', noise: '60 dB', waste: 'Pending 10%', green: '40% parks', heat: '34°C' },
+  Madurai: { air: 'AQI 140', water: 'Poor', noise: '70 dB', waste: 'Delayed', green: '30% parks', heat: '38°C' },
+  Tiruchirappalli: { air: 'AQI 110', water: 'Good', noise: '55 dB', waste: 'On schedule', green: '45% parks', heat: '33°C' },
+  Salem: { air: 'AQI 130', water: 'Moderate', noise: '62 dB', waste: 'Pending 5%', green: '38% parks', heat: '35°C' },
+};
+
+const select = document.getElementById('citySelect');
+const air = document.getElementById('airQuality');
+const water = document.getElementById('waterQuality');
+const noise = document.getElementById('noiseLevels');
+const waste = document.getElementById('wasteMgmt');
+const green = document.getElementById('greenCover');
+const heat = document.getElementById('heatIndex');
+
+function updateMetrics(city){
+  air.textContent = cityData[city].air;
+  water.textContent = cityData[city].water;
+  noise.textContent = cityData[city].noise;
+  waste.textContent = cityData[city].waste;
+  green.textContent = cityData[city].green;
+  heat.textContent = cityData[city].heat;
+}
+
+updateMetrics(select.value);
+select.addEventListener('change', (e) => updateMetrics(e.target.value));
+</script>
+
+<footer class="bg-[var(--primary)] text-[var(--tertiary-3)] py-6 mt-auto text-center">
+  <p>&copy; 2025 EcoTrack | Track Your Environment, City by City</p>
+</footer>
+
+</body>
+</html>

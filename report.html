@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoTrack - Report Environmental Issues</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@2/dist/email.min.js"></script>
+  <script>
+    (function(){
+      emailjs.init("RESWUfztfksKhNg1o"); // Replace with your EmailJS public key
+    })();
+  </script>
+<style>
+:root{
+  --primary:#3F6339;
+  --secondary:#F6F6E9;
+  --tertiary-1:#CBDDD1;
+  --tertiary-2:#CDCDCD;
+  --tertiary-3:#FDFDFD;
+}
+body{font-family:'Inter',sans-serif;}
+.hero-btn{
+  background: var(--primary);
+  color: var(--tertiary-3);
+  transition: all 0.3s ease;
+}
+.hero-btn:hover{
+  background: #356032;
+  transform: scale(1.05);
+}
+.card{
+  background: var(--tertiary-3);
+  border-radius: 16px;
+  box-shadow:0 6px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover{
+  transform: translateY(-5px);
+  box-shadow:0 8px 16px rgba(0,0,0,0.15);
+}
+.status-badge{
+  padding:0.25rem 0.75rem;
+  border-radius:9999px;
+  font-weight:600;
+  font-size:0.875rem;
+}
+.status-resolved{background:#34D399;color:white;}
+.status-inprogress{background:#FBBF24;color:white;}
+.status-pending{background:#F87171;color:white;}
+</style>
+</head>
+<body class="bg-[var(--secondary)]">
+
+<!-- NAVBAR -->
+<nav class="bg-[var(--tertiary-3)] p-6 flex justify-between items-center shadow-md">
+  <div class="text-2xl font-bold text-[var(--primary)]">EcoTrack</div>
+  <ul class="flex space-x-6">
+    <li><a href="index.html" class="hover:text-green-700 transition">Home</a></li>
+    <li><a href="dashboard.html" class="hover:text-green-700 transition">Dashboard</a></li>
+    <li><a href="report.html" class="hover:text-green-700 transition">Report Issue</a></li>
+    <li><a href="leaderboard.html" class="hover:text-green-700 transition">Leaderboard</a></li>
+    <li><a href="eco-lens.html" class="hover:text-green-700 transition">EcoLens</a></li>
+  </ul>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="bg-[var(--secondary)] text-center py-16 px-6 lg:px-32">
+  <h1 class="text-4xl lg:text-5xl font-extrabold text-[var(--primary)] mb-6">Report Environmental Issues in Your Area</h1>
+  <p class="text-lg lg:text-xl mb-6 text-gray-700">Help your community by reporting air, water, waste, noise, or green cover issues. Your submissions are tracked and resolved with transparency.</p>
+  <p class="text-gray-600 mb-8">Upload photos, describe the problem, and select the issue category. Our team will route it to the corresponding authority and keep you updated on the progress.</p>
+</section>
+
+<!-- REPORT FORM -->
+<section class="px-6 lg:px-20 py-16">
+  <h2 class="text-3xl font-bold text-[var(--primary)] text-center mb-12">Submit a New Issue</h2>
+  <form id="reportForm" class="max-w-3xl mx-auto bg-[var(--tertiary-3)] p-8 rounded-xl shadow-md space-y-6">
+    
+    <!-- Issue Title -->
+    <div>
+      <label class="block text-gray-700 font-semibold mb-2">Issue Title</label>
+      <input type="text" name="subject" placeholder="Brief description of the issue" class="w-full p-3 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+    </div>
+    
+    <!-- Issue Category -->
+    <div>
+      <label class="block text-gray-700 font-semibold mb-2" for="category">Issue Category</label>
+      <select id="category" name="category" class="w-full p-3 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+        <option value="">Select Category</option>
+        <option value="air">Air Quality</option>
+        <option value="water">Water Quality</option>
+        <option value="noise">Noise Levels</option>
+        <option value="waste">Waste Management</option>
+        <option value="green">Green Cover</option>
+        <option value="sewage">Sewage & Drainage</option>
+        <option value="other">Other Issues</option>
+      </select>
+    </div>
+    <!-- User Email -->
+<div>
+  <label class="block text-gray-700 font-semibold mb-2">Your Email</label>
+<input type="email" name="to_email" placeholder="Enter Your Email" required class="w-full p-3 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"><br><br>
+</div>
+
+    <!-- Location -->
+    <div>
+      <label class="block text-gray-700 font-semibold mb-2" for="location">Location</label>
+      <input type="text" id="location" name="location" placeholder="Enter city or neighborhood" class="w-full p-3 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+    </div>
+    
+    <!-- Description -->
+    <div>
+      <label class="block text-gray-700 font-semibold mb-2" for="description">Detailed Description</label>
+      <textarea name="message" placeholder="Your Description about the Problem" rows="5" placeholder="Provide detailed information about the issue" class="w-full p-3 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"></textarea>
+    </div>
+    
+    <!-- Photo Upload -->
+    <div>
+      <label class="block text-gray-700 font-semibold mb-2" for="photo">Upload Photo (Optional)</label>
+      <input type="file" id="photo" name="photo" accept="image/*" class="w-full p-2 border border-gray-300 rounded">
+    </div>
+    
+    
+    <!-- Submit Button -->
+    <div class="text-center">
+      <button type="submit" class="hero-btn px-8 py-3 rounded-lg font-semibold text-lg">Submit Issue</button>
+    </div>
+    
+  </form>
+  <script>
+    document.getElementById("reportForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      
+      emailjs.sendForm("service_bfhpo96", "template_loat9pv", this)
+        .then(() => {
+          alert("✅ Email sent successfully!");
+          this.reset();
+        })
+        .catch((err) => {
+          alert("❌ Failed to send email: " + JSON.stringify(err));
+        });
+    });
+  </script>
+  
+<footer class="bg-[var(--primary)] text-[var(--tertiary-3)] py-6 mt-auto text-center">
+  <p>&copy; 2025 EcoTrack | Powered by Community Action for a Greener Tamil Nadu</p>
+</footer>
+
+</body>
+</html>
