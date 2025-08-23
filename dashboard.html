@@ -85,7 +85,7 @@ body{font-family:'Inter',sans-serif;}
   <div class="card p-6 text-center">
     <h3 class="text-xl font-semibold text-[var(--primary)] mb-2">Heat Index</h3>
     <p id="heatIndex" class="text-gray-600">Loading...</p>
-    <p class="text-gray-500 text-sm mt-2">Current temperature and heat stress warnings.</p>
+    <p class="text-gray-500 text-sm mt-2">Current temperature.</p>
   </div>
 </section>
 
@@ -131,11 +131,11 @@ body{font-family:'Inter',sans-serif;}
 <script>
 // Placeholder dynamic data, replace with real API fetches
 const cityData = {
-  Chennai: { air: 'AQI 160', water: 'Good', noise: '65 dB', waste: 'Collected timely', green: '35% parks', heat: '36°C' },
-  Coimbatore: { air: 'AQI 120', water: 'Moderate', noise: '60 dB', waste: 'Pending 10%', green: '40% parks', heat: '34°C' },
-  Madurai: { air: 'AQI 140', water: 'Poor', noise: '70 dB', waste: 'Delayed', green: '30% parks', heat: '38°C' },
-  Tiruchirappalli: { air: 'AQI 110', water: 'Good', noise: '55 dB', waste: 'On schedule', green: '45% parks', heat: '33°C' },
-  Salem: { air: 'AQI 130', water: 'Moderate', noise: '62 dB', waste: 'Pending 5%', green: '38% parks', heat: '35°C' },
+  Chennai: { air: 'AQI 108', water: 'Good (desalination + treated water, TNPCB monitored)', noise: '65 dB (urban)', waste: 'Collected timely', green: '14.7% parks', heat: '29°C (Cloudy)' },
+  Coimbatore: { air: 'AQI 60', water: 'Moderate (TNPCB monitored)', noise: '60 dB (moderate traffic)', waste: 'Pending 10%', green: '17.5% parks', heat: '28°C (Cloudy with possible thunderstorm)' },
+  Madurai: { air: 'AQI 70', water: 'Moderate (TNPCB monitored)', noise: '70 dB (high near Meenakshi temple zone)', waste: 'Delayed', green: '14.9% parks', heat: '32°C (Clouds and Sunshine)' },
+  Tiruchirappalli: { air: 'AQI 100', water: 'Moderate (TNPCB monitored)', noise: '55 dB (calmer residential areas)', waste: 'On schedule', green: '27% parks', heat: '29°C (Light fog, becoming hot )' },
+  Salem: { air: 'AQI 45', water: 'Good (Cauvery-fed supply, TNPCB monitored)', noise: '62 dB (medium)', waste: 'Pending 5%', green: '38% parks', heat: '20.3°C (Cloudy)' },
 };
 
 const select = document.getElementById('citySelect');
